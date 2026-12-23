@@ -30,3 +30,10 @@ Sign in at /admin, enter the private activation code once, edit or add a content
 ## Local source setup
 
 Node 22.13+ is required. Run npm install, npm run typecheck and npm run build. For hosted use, configure the actual D1/R2 resource IDs, apply migrations and wire the trusted identity gateway as described above. Local UI preview: npm run dev. The placeholder DB ID is only for local development. Do not fake authenticated identity headers in production.
+
+## Interactive school entrance
+The homepage includes a first-visit-per-tab cinematic Earth-to-Delhi arrival, followed by an original illustrative 3D gate overlay on the official campus photo. Visitors may knock to enter, skip the intro, or replay it from the footer. Reduced-motion users go directly to the gate. The satellite shot is an archival, regional view, not an exact live aerial view of the school.
+
+Satellite imagery: NASA Earth Observatory (Blue Marble eastern hemisphere, https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/) and NASA/GSFC/METI/ERSDAC/JAROS, U.S./Japan ASTER Science Team (Delhi PIA10621, https://science.nasa.gov/photojournal/delhi-india/). The knock sound is generated locally using Web Audio; no external media playback is required.
+
+For self-hosting, copy the NASA images into `public/media/entrance/earth.jpg` and `public/media/entrance/delhi.jpg` using the credited sources; the app also falls back to the original NASA image URLs.
