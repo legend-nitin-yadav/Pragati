@@ -1,0 +1,5 @@
+import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+export const entries=sqliteTable("entries",{id:text("id").primaryKey(),kind:text("kind").notNull(),title:text("title").notNull(),body:text("body").notNull(),date:text("date").notNull(),link:text("link").notNull(),image:text("image").notNull(),published:integer("published").notNull(),updatedAt:text("updated_at").notNull()});
+export const staff=sqliteTable("staff",{email:text("email").primaryKey(),role:text("role").notNull(),createdAt:text("created_at").notNull()});
+export const enquiries=sqliteTable("enquiries",{id:text("id").primaryKey(),name:text("name").notNull(),email:text("email").notNull(),phone:text("phone").notNull(),grade:text("grade").notNull(),message:text("message").notNull(),type:text("type").notNull(),status:text("status").notNull(),createdAt:text("created_at").notNull(),actor:text("actor").notNull(),emailState:text("email_state").notNull()});
+export const audit=sqliteTable("audit",{id:text("id").primaryKey(),actor:text("actor").notNull(),action:text("action").notNull(),createdAt:text("created_at").notNull()});
