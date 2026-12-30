@@ -43,3 +43,10 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+/.netlify/
+/netlify-preview/.netlify/
+/netlify-preview/node_modules/
+/netlify-preview/src/
+/netlify-preview/public/
+/netlify-preview/dist/
