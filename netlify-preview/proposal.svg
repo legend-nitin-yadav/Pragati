@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ccdcd5"/><stop offset="1" stop-color="#f3e4bf"/></linearGradient><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f5e7ce"/><stop offset="1" stop-color="#cfb182"/></linearGradient><pattern id="win" width="82" height="104" patternUnits="userSpaceOnUse"><rect x="16" y="12" width="50" height="68" rx="2" fill="#30575a"/><path d="M41 12v68M16 46h50" stroke="#98b1a5" stroke-width="3"/><rect x="12" y="80" width="58" height="5" fill="#986c4e"/></pattern></defs>
+<rect width="1200" height="750" fill="url(#sky)"/><circle cx="954" cy="127" r="79" fill="#fff0c1" opacity=".85"/>
+<path d="M0 490Q200 390 390 474T770 457 1200 451V750H0Z" fill="#6b8d78"/>
+<rect x="160" y="235" width="880" height="350" rx="5" fill="url(#wall)"/><path d="M128 235H1072L1000 188H204Z" fill="#8f513d"/>
+<rect x="185" y="260" width="830" height="250" fill="url(#win)"/><rect x="479" y="218" width="242" height="367" fill="#dfc391"/><path d="M452 221L600 118 748 221Z" fill="#9d6045"/><rect x="510" y="258" width="180" height="48" rx="4" fill="#234f4e"/><text x="600" y="288" fill="#fff2d8" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="3">LEARNING</text><path d="M560 585V441q40-65 80 0v144" fill="#274e50"/>
+<path d="M520 750L570 585H630L680 750" fill="#dfd1b2"/>
+<g fill="#315d4b"><circle cx="98" cy="494" r="82"/><circle cx="1085" cy="494" r="80"/><circle cx="40" cy="540" r="70"/><circle cx="1172" cy="536" r="70"/></g><g stroke="#6c5843" stroke-width="12"><path d="M98 492v158M1085 492v158"/></g>
+<path d="M0 681Q250 640 480 702M720 702Q950 640 1200 681" fill="none" stroke="#f1dbad" stroke-width="9"/><g fill="#e4b765"><circle cx="240" cy="637" r="9"/><circle cx="265" cy="651" r="7"/><circle cx="918" cy="651" r="8"/><circle cx="950" cy="636" r="9"/></g>
+<rect x="21" y="21" width="195" height="35" rx="18" fill="#173837" opacity=".85"/><text x="118" y="45" text-anchor="middle" fill="white" font-family="Arial" font-size="16">ILLUSTRATIVE ART</text>
+</svg>

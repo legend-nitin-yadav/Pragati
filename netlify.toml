@@ -6,6 +6,10 @@
 [build.environment]
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[redirects]]
   from = "/admin"
   to = "/index.html"
