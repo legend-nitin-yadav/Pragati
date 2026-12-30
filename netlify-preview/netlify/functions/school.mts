@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
-import { initialContent, roles, permissions, type Content, type Role } from "../../../lib/school";
+import { initialContent, sourceAssets, roles, permissions, type Content, type Role } from "../../../lib/school";
 const PRINCIPAL="principal@pragati-demo.invalid";
 const PRINCIPAL_HASH="2ed33799e95402bdd867c5406c28f895db137a30988cef09802f87a46d5d0ccc";
 const hash=(s:string)=>createHash("sha256").update(s).digest("hex");
@@ -8,7 +8,7 @@ const safe=(a:string,b:string)=>a.length===b.length&&timingSafeEqual(Buffer.from
 const store=()=>getStore({name:"pragati-proposal-v2",consistency:"strong"});
 type Entry=Content;
 type Account={email:string,role:Role,hash:string,enabled:boolean};
-const initial=initialContent.map(e=>({...e,image:e.image?"/media/proposal.svg":""}));
+const initial=initialContent;
 const json=(x:unknown,status=200)=>new Response(JSON.stringify(x),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const err=(message:string,status=400)=>json({error:message},status);
 const alias=(e:unknown)=>typeof e==="string"&&/^[a-z0-9._-]{1,50}@pragati-demo\.invalid$/.test(e);
@@ -37,7 +37,7 @@ async function authorize(req:Request):Promise<{email:string,role:Role}|null>{
 }
 const log=async(email:string,action:string)=>store().setJSON("audit/"+Date.now()+"-"+randomUUID(),{actor:email,action,created_at:new Date().toISOString()});
 const allowedLink=(s:string)=>!s||/^https:\/\/(www\.pragatipublicschool\.in|pps\.campussoft\.in|saras\.cbse\.gov\.in)(?:\/|$)/.test(s);
-const allowedImage=(s:string)=>!s||s==="/media/proposal.svg";
+const allowedImage=(s:string)=>!s||s==="/media/proposal.svg"||Object.keys(sourceAssets).some(key=>s==="/media/"+key);
 export default async function handler(req:Request){
  try{
   const url=new URL(req.url);
@@ -64,7 +64,7 @@ export default async function handler(req:Request){
     const id=x.id||randomUUID(),old=(await get(contentKey(id)))||initial.find(e=>e.id===id);
     if(old&&!can(old.kind))return err("You cannot edit this item.",403);
     if(typeof x.title!=="string"||!x.title.trim()||x.title.length>180||typeof x.body!=="string"||x.body.length>3000||
-      typeof x.date!=="string"||x.date&&!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||typeof x.link!=="string"||!allowedLink(x.link)||typeof x.image!=="string"||!allowedImage(x.image)||typeof x.published!=="boolean")return err("Check content fields. Use demo text, official school links, and the approved illustration only.");
+      typeof x.date!=="string"||x.date&&!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||typeof x.link!=="string"||!allowedLink(x.link)||typeof x.image!=="string"||!allowedImage(x.image)||typeof x.published!=="boolean")return err("Check content fields. Use demo text, official school links, and the listed school media only.");
     const entry:Entry={id,kind:x.kind,title:x.title.trim(),body:x.body,date:x.date,link:x.link,image:x.image,published:x.published};
     await store().setJSON(contentKey(id),entry);await log(email,"Saved "+entry.kind+": "+entry.title);
     return json({ok:true,id});

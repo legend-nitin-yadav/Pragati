@@ -11,12 +11,12 @@ mkdirSync(p("public/media"),{recursive:true});
 cpSync(p("proposal.svg"),p("public/media/proposal.svg"));
 const edit=(f,fn)=>{let q=p("src/"+f);writeFileSync(q,fn(readFileSync(q,"utf8")))};
 edit("lib/school.ts",s=>{
- s=s.replace(/export const sourceAssets:[\s\S]*?\n};/,'export const sourceAssets: Record<string,string> = {};');
- s=s.replace(/"\/media\/[^"]+"/g,'"/media/proposal.svg"').replace('superadmin:"School administrator"','superadmin:"Principal"');
+ s=s.replace('superadmin:"School administrator"','superadmin:"Principal"');
  return s;
 });
 edit("app/page.tsx",s=>{
- s=s.replace(/function Media\([\s\S]*?\nfunction Brand/,'function Media({name,alt,className=""}:{name:string;alt:string;className?:string}){return <img className={className} src={name==="logo.png"?"/icon.svg":"/media/proposal.svg"} alt="Illustrative school design artwork"/>}\nfunction Brand');
+ s=s.replace(/function Media\([\s\S]*?\nfunction Brand/,'function Media({name,alt,className=""}:{name:string;alt:string;className?:string}){const key=name.split("/").pop()||"";const src=sourceAssets[key]||(name.startsWith("https://www.pragatipublicschool.in/")?name:sourceAssets["campus.jpg"]);return <img className={className} src={src} alt={alt} loading={key==="campus.jpg"||key==="logo.png"?"eager":"lazy"} referrerPolicy="no-referrer" onError={e=>{if(e.currentTarget.src!==sourceAssets["campus.jpg"])e.currentTarget.src=sourceAssets["campus.jpg"];else e.currentTarget.style.visibility="hidden";}}/>}\nfunction Brand');
+ s=s.replace(/function Brand\(\)\{[\s\S]*?\n/,'function Brand(){return <a className="brand official-brand" href="#home" aria-label="Pragati Public School home"><Media name="logo.png" alt="Official Pragati Public School logo"/></a>}\n');
  s=s.replace('if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});','');
  s=s.replace('<button onClick={()=>setForm(true)} className="button outline-light">Send demo enquiry</button>','<a href={OFFICIAL} target="_blank" rel="noreferrer" className="button outline-light">Official enquiries</a>');
  s=s.replace('<button onClick={()=>setContact(true)}>Contact enquiry</button>','<a href={OFFICIAL} target="_blank" rel="noreferrer">Official contact</a>');
@@ -24,9 +24,15 @@ edit("app/page.tsx",s=>{
  s=s.replace('or submit a demonstration enquiry','for official enquiries');
  s=s.replace('<strong>Mrs. Geeta Kapur</strong><span className="muted">Principal, Pragati Public School</span>','<strong>Illustrative leadership message</strong><span className="muted">Proposal copy, not a statement by the school</span>');
  s=s.replace('View official information <ExternalLink','Visit source <ExternalLink');
+ s=s.replace('Original school website <ExternalLink','Original school website <ExternalLink');
+ s=s.replace('Independent redesign proposal · Not the official school website','Independent redesign proposal · Not the official school website · Photos and emblem: Pragati Public School official website');
+ s=s.replace('alt={x.name+" activity at Pragati"}','alt="School life photograph from Pragati’s official website"');
+ s=s.replace('image:"race.jpg"','image:"sports.jpg"').replace('image:"career.jpg"','image:"annual-stage.jpg"');
+ s=s.replace('Board result reported by school','Board results reported by school');
  return s;
 });
-edit("app/entrance.tsx",s=>s.replace('https://www.pragatipublicschool.in/images/IMG_5355.jpg','/media/proposal.svg').replace('src="/media/campus.jpg"','src="/media/proposal.svg"').replace('alt="Pragati Public School campus"','alt="Illustrative campus design"'));
+edit("app/globals.css",s=>s+'\n.official-brand{display:block;width:250px;max-width:100%;background:white;padding:4px;border-radius:5px}.official-brand img{width:100%;height:auto;object-fit:contain}.chat-launch{bottom:67px}.chat-panel{bottom:138px}@media(max-width:680px){.official-brand{width:min(220px,60vw)}.chat-launch{bottom:65px}.chat-panel{bottom:126px}}\n');
+edit("app/entrance.tsx",s=>s.replace('src="/media/campus.jpg"','src="https://www.pragatipublicschool.in/images/IMG_5355.jpg"'));
 edit("app/admin/page.tsx",s=>{
  s=s.replace('"use client";','"use client";\nimport {staffFetch as fetch,clearCredentials} from "../../auth-api";');
  s=s.replace('[staffRole,setStaffRole]=useState<Role>("reception"),','[staffRole,setStaffRole]=useState<Role>("reception"),[staffSecret,setStaffSecret]=useState(""),[resetStaff,setResetStaff]=useState(false),');
@@ -40,7 +46,7 @@ edit("app/admin/page.tsx",s=>{
  s=s.replace('<button className="button primary" disabled={busy}>Assign access</button></form>','<label className="checkbox-label"><input type="checkbox" checked={resetStaff} onChange={e=>setResetStaff(e.target.checked)}/> Reset password (optional)</label><button className="button primary" disabled={busy}>Assign / update access</button></form>{staffSecret&&<div className="demo-warning" role="status"><strong>{staffSecret}</strong><button className="subtle-button" onClick={()=>setStaffSecret("")}>Clear</button></div>}');
  s=s.replace('>Revoke</button>','>Revoke</button>');
  s=s.replace(/<label className="file-label"><Upload size={17}\/> Upload approved PDF[\s\S]*?<\/label>/,'');
- s=s.replace(/<label>Image URL[\s\S]*?<p className="muted">Only upload media and documents approved for public release. Maximum 8 MB.<\/p>/,'<p className="muted">Illustrations only in this public demo. Uploads and real student information are disabled.</p>');
+ s=s.replace(/<label>Image URL[\s\S]*?<p className="muted">Only upload media and documents approved for public release. Maximum 8 MB.<\/p>/,'<p className="muted">Official school photographs are linked for this proposal. New uploads and real student records are disabled.</p>');
  s=s.replace('placeholder="https://… or upload PDF"','placeholder="Official school URL"');
  s=s.replace('const sections=[{key:"overview",label:"Overview",Icon:LayoutDashboard},{key:"content",label:"Website content",Icon:FileText},...(isInbox(displayRole)?[{key:"inbox",label:"Enquiry inbox",Icon:Inbox}]:[]),','const sections=[{key:"overview",label:"Overview",Icon:LayoutDashboard},{key:"content",label:"Website content",Icon:FileText},');
  return s;
